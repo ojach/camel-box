@@ -129,7 +129,7 @@ export default {
     try {
       const url=new URL(req.url), path=url.pathname;
       if(url.protocol!=='https:' && !['localhost','127.0.0.1'].includes(url.hostname)) return fail(403,'HTTPSが必要です。');
-      if(req.method==='GET' && ['/','/owner','/app.js','/style.css','/icon.svg'].includes(path)){
+      if(req.method==='GET' && ['/','/owner','/app.js','/style.css','/icon.svg','/camel-box.webp'].includes(path)){
         const asset=await env.ASSETS.fetch(new Request(new URL(path==='/'||path==='/owner'?'/index.html':path,url),req));
         const h=new Headers(asset.headers);for(const [k,v] of Object.entries(headers))h.set(k,v);
         return new Response(asset.body,{status:asset.status,headers:h});
