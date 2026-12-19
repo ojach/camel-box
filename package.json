@@ -1,0 +1,37 @@
+{
+  "name": "camel-box",
+  "version": "0.2.5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261216.1": true
+  },
+  "license": "MIT",
+  "description": "Self-hosted private file transfer kit for Cloudflare Workers and R2.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OJ-app/camel-box.git"
+  },
+  "cloudflare": {
+    "bindings": {
+      "OWNER_TOKEN": {
+        "description": "管理者パスワード。自分で決めた推測されにくい15〜128文字のパスワードをSecretとして設定してください。使い回し・公開禁止。他の秘密キーは自動生成されます。"
+      },
+      "FILES": {
+        "description": "Camel Box専用の非公開R2バケット。既存の他用途のバケットを共用しないでください。"
+      },
+      "REGISTRY": {
+        "description": "ファイル状態・認証セッション用のSQLite Durable Object。既定のバインディングを使用してください。"
+      }
+    }
+  }
+}

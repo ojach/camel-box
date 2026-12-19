@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Camel Box</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header><a class="brand" href="/"><img src="/icon.svg" alt=""><span>Camel Box</span></a><a id="nav" href="/owner">所有者ページ</a></header>
+<main>
+<section id="receiver" hidden><div class="intro"><p class="tag">荷物の受け取り</p><h1>あなたへのお届け物。</h1><p>送信者から受け取った12桁のコードを入力してください。</p></div>
+<div class="panel"><form id="lookup"><label for="code">受け取りコード</label><input id="code" required maxlength="17" placeholder="XXXX XXXX XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>確認する</button></form><p id="receive-message" role="status"></p><div id="result" hidden><div class="file-card"><span id="file-name"></span><small id="file-info"></small></div><p id="mode-note"></p><form action="/api/download" method="post" id="download-form"><input name="code" type="hidden" id="download-code"><button>ダウンロード</button></form></div></div></section>
+<section id="owner" hidden><div class="intro"><p class="tag">所有者専用</p><h1>荷物を届ける。</h1><p>ファイルを箱に入れて、受け取りコードを発行します。</p></div>
+<div class="panel" id="login-panel"><form id="login"><label for="token">管理者パスワード</label><input type="password" id="token" autocomplete="current-password" required placeholder="設定した管理者パスワード"><button>管理画面を開く</button></form><p id="login-message" role="status"></p></div>
+<div id="controls" hidden><div class="panel"><form id="upload"><label for="file">ファイル（最大5GB）</label><input id="file" type="file" required><fieldset><legend>受け取り方法</legend><label class="option"><input type="radio" name="mode" value="secure" checked><span><strong>Secure Drop</strong><small>ダウンロード開始は1回のみ</small></span></label><label class="option"><input type="radio" name="mode" value="easy"><span><strong>Easy Drop</strong><small>期限内は何度でも受け取り可能</small></span></label></fieldset><label for="ttl">有効期限</label><select id="ttl"><option value="1">1時間</option><option value="6">6時間</option><option value="24" selected>24時間</option><option value="72">3日</option><option value="168">7日</option></select><button id="upload-button">コードを発行する</button><button type="button" class="secondary" id="cancel-upload" hidden>アップロードを中断</button><div id="delivery" class="delivery" data-state="waiting" hidden>
+<div class="camel-track" aria-hidden="true"><div class="camel-lane"><svg class="camel-runner" viewBox="0 0 112 84" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="56" cy="80" rx="40" ry="2.2" fill="#e8d6b7"/>
+<g fill="none" stroke="#a96a36" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path class="camel-leg leg-b" d="M35 54 40 65 39 77"/><path class="camel-leg leg-a" d="M68 54 65 66 69 77"/></g>
+<path d="M23 38Q13 35 12 46L10 51" fill="none" stroke="#a86a37" stroke-width="3" stroke-linecap="round"/>
+<path d="M10 50 8 54" stroke="#87562e" stroke-width="4" stroke-linecap="round"/>
+<path d="M22 41Q23 32 35 30L43 29Q49 15 56 13Q64 11 69 21L75 30Q79 33 83 26L89 14Q90 8 95 8L104 12Q109 14 107 18L103 21 97 20Q93 36 84 47Q80 53 75 56Q62 60 41 58Q24 58 21 50Q19 45 22 41Z" fill="#d4a05d" stroke="#bc8448" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M90 11Q85 7 88 4Q92 4 95 9" fill="#b97c43"/>
+<path d="M100 18 106 17" stroke="#9b6437" stroke-width="1.4" stroke-linecap="round"/><circle cx="97" cy="13" r="1.8" fill="#423024"/>
+<path d="M29 31Q35 30 43 29L43 47Q35 50 27 46Z" fill="#bf8245"/><path d="M31 34 41 33" stroke="#f0ce98" stroke-width="1.4" stroke-linecap="round"/>
+<g fill="none" stroke="#c28a4c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="camel-leg leg-a" d="M29 53 29 64 24 77"/><path class="camel-leg leg-b" d="M76 53 77 65 82 77"/></g>
+<g class="camel-cargo" stroke-linejoin="round"><rect x="21" y="9" width="24" height="21" rx="2" fill="#b98045" stroke="#87562e" stroke-width="1.5"/><path d="M21 16H45" stroke="#87562e" stroke-width="1.3"/><path d="M30 9H36V16H30Z" fill="#f2d19c"/></g>
+</svg></div></div>
+<div class="progress-row"><progress id="progress" max="100" value="0" aria-label="アップロード進捗"></progress><span id="progress-percent" aria-hidden="true">0%</span></div>
+</div></form><p id="upload-message" role="status"></p><div id="issued" hidden><label>受け取りコード</label><output id="issued-code"></output><button class="secondary" id="copy">受け取りコードをコピー</button><p>コードは発行時のみ表示されます。受取人に安全な方法で共有してください。</p></div></div>
+<div class="panel"><div class="inline"><h2>送信済みファイル</h2><button class="secondary small" id="refresh">更新</button></div><div id="files"></div><p id="list-message" role="status"></p><button class="secondary" id="logout">ログアウト</button></div></div></section>
+</main><footer>Camel Box · Private file transfer</footer></body></html>
